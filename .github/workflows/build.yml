@@ -28,6 +28,10 @@ jobs:
       - name: Extract project
         run: unzip -q Game-Booster-X-Cyber-Blue-Project.zip -d source
 
+      - name: Fix Android DND setting
+        run: |
+          sed -i 's/Settings.ACTION_ZEN_MODE_SETTINGS/Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS/g' source/app/src/main/java/com/gameboosterx/MainActivity.java
+
       - name: Build APK
         run: |
           cd source
@@ -38,3 +42,4 @@ jobs:
         with:
           name: Game-Booster-X-APK
           path: source/app/build/outputs/apk/debug/app-debug.apk
+
